@@ -9,7 +9,7 @@ interface ResourceCardProps {
 
 export default function ResourceCard({ resource, onView }: ResourceCardProps) {
   return (
-    <div className="bg-card border border-border p-5 rounded-xl hover:border-primary/20 transition-all group">
+    <div className="bg-card border border-border p-5 rounded-xl hover:border-primary/20 transition-all group hover-lift-strong">
       <div className="flex justify-between items-start mb-4">
         <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground bg-secondary px-2 py-1 rounded">
           {resource.resource_type}
@@ -20,14 +20,14 @@ export default function ResourceCard({ resource, onView }: ResourceCardProps) {
               e.stopPropagation();
               window.open('/mock/notes.pdf', '_blank');
             }}
-            className="p-1.5 hover:bg-secondary rounded-md text-muted-foreground hover:text-primary transition-colors"
+            className="p-1.5 hover:bg-secondary rounded-md text-muted-foreground hover:text-primary transition-colors interactive-button"
           >
             <Download size={16} />
           </button>
-          <button className="p-1.5 hover:bg-secondary rounded-md text-muted-foreground hover:text-primary transition-colors">
+          <button className="p-1.5 hover:bg-secondary rounded-md text-muted-foreground hover:text-primary transition-colors interactive-button">
             <Bookmark size={16} />
           </button>
-          <button className="p-1.5 hover:bg-secondary rounded-md text-muted-foreground hover:text-primary transition-colors">
+          <button className="p-1.5 hover:bg-secondary rounded-md text-muted-foreground hover:text-primary transition-colors interactive-button">
             <Share2 size={16} />
           </button>
         </div>

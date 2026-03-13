@@ -38,10 +38,10 @@ export default function AISearchPage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-12 py-8">
+    <div className="max-w-4xl mx-auto space-y-12 py-8 page-shell">
       <div className="text-center space-y-6">
         <div className="flex justify-center">
-          <div className="w-24 h-24 rounded-3xl overflow-hidden border-4 border-primary/10 shadow-2xl bg-white flex items-center justify-center">
+          <div className="w-24 h-24 rounded-3xl overflow-hidden border-4 border-primary/10 shadow-2xl bg-white flex items-center justify-center float-gentle">
             <img 
               src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" 
               alt="Pikachu AI Logo" 
@@ -64,13 +64,13 @@ export default function AISearchPage() {
         <input
           type="text"
           placeholder="e.g. 'Show me important questions for DBMS normalization' or 'Explain TCP handshake'"
-          className="w-full bg-card border border-border rounded-[32px] py-6 pl-16 pr-6 text-xl shadow-xl focus:ring-2 focus:ring-primary transition-all"
+          className="w-full bg-card border border-border rounded-[32px] py-6 pl-16 pr-6 text-xl shadow-xl focus:ring-2 focus:ring-primary transition-all interactive-input"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
         <button 
           type="submit"
-          className="absolute right-4 top-1/2 -translate-y-1/2 bg-primary text-primary-foreground px-8 py-3 rounded-full font-bold hover:opacity-90 transition-opacity"
+          className="absolute right-4 top-1/2 -translate-y-1/2 bg-primary text-primary-foreground px-8 py-3 rounded-full font-bold hover:opacity-90 transition-opacity interactive-button"
         >
           Search
         </button>
@@ -89,7 +89,7 @@ export default function AISearchPage() {
             className="space-y-8"
           >
             {/* AI Explanation Panel */}
-            <div className="bg-primary text-primary-foreground p-8 rounded-3xl space-y-4 shadow-xl relative overflow-hidden">
+            <div className="bg-primary text-primary-foreground p-8 rounded-3xl space-y-4 shadow-xl relative overflow-hidden hover-lift-strong">
               <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 blur-[100px] -mr-32 -mt-32" />
               <h3 className="text-xl font-bold flex items-center gap-2 relative z-10">
                 <Brain size={24} /> Why these resources?

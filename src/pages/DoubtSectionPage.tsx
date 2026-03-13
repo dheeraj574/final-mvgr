@@ -74,7 +74,7 @@ export default function DoubtSectionPage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto h-[calc(100vh-12rem)] flex flex-col">
+    <div className="max-w-4xl mx-auto h-[calc(100vh-12rem)] flex flex-col page-shell">
       <div className="flex items-center justify-between mb-6">
         <div className="space-y-1">
           <h1 className="text-3xl font-bold tracking-tight">Doubt Section</h1>
@@ -82,7 +82,7 @@ export default function DoubtSectionPage() {
         </div>
         <button
           onClick={clearChat}
-          className="p-2 text-muted-foreground hover:text-destructive transition-colors"
+          className="p-2 text-muted-foreground hover:text-destructive transition-colors interactive-button"
           title="Clear conversation"
         >
           <Trash2 size={20} />
@@ -90,7 +90,7 @@ export default function DoubtSectionPage() {
       </div>
 
       {/* Chat Container */}
-      <div className="flex-1 bg-card border border-border rounded-xl shadow-sm flex flex-col overflow-hidden">
+      <div className="flex-1 bg-card border border-border rounded-xl shadow-sm flex flex-col overflow-hidden hover-lift">
         {/* Messages Area */}
         <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6">
           <AnimatePresence initial={false}>
@@ -155,12 +155,12 @@ export default function DoubtSectionPage() {
               onChange={(e) => setInput(e.target.value)}
               onKeyPress={(e) => e.key === 'Enter' && handleSend()}
               placeholder="Type your doubt here..."
-              className="w-full pl-4 pr-12 py-3 rounded-xl bg-background border border-border focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all"
+              className="w-full pl-4 pr-12 py-3 rounded-xl bg-background border border-border focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all interactive-input"
             />
             <button
               onClick={handleSend}
               disabled={!input.trim() || isLoading}
-              className="absolute right-2 p-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="absolute right-2 p-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-all disabled:opacity-50 disabled:cursor-not-allowed interactive-button"
             >
               <Send size={18} />
             </button>

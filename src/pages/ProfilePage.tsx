@@ -32,10 +32,10 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 page-shell">
       <div className="flex justify-between items-start">
         <div className="flex gap-6 items-center">
-          <div className="w-24 h-24 bg-primary text-primary-foreground rounded-3xl flex items-center justify-center text-4xl font-bold shadow-xl">
+          <div className="w-24 h-24 bg-primary text-primary-foreground rounded-3xl flex items-center justify-center text-4xl font-bold shadow-xl float-gentle">
             {formData.name.charAt(0)}
           </div>
           <div className="space-y-1">
@@ -44,7 +44,7 @@ export default function ProfilePage() {
                 type="text" 
                 value={formData.name}
                 onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                className="text-3xl font-bold tracking-tight bg-secondary border-none rounded-lg px-3 py-1 outline-none focus:ring-2 focus:ring-primary/20"
+                className="text-3xl font-bold tracking-tight bg-secondary border-none rounded-lg px-3 py-1 outline-none focus:ring-2 focus:ring-primary/20 interactive-input"
               />
             ) : (
               <h1 className="text-3xl font-bold tracking-tight">{formData.name}</h1>
@@ -61,13 +61,13 @@ export default function ProfilePage() {
             <>
               <button 
                 onClick={() => setIsEditing(false)}
-                className="bg-secondary px-4 py-2 rounded-lg font-bold text-sm hover:bg-border transition-colors flex items-center gap-2"
+                className="bg-secondary px-4 py-2 rounded-lg font-bold text-sm hover:bg-border transition-colors flex items-center gap-2 interactive-button"
               >
                 <X size={16} /> Cancel
               </button>
               <button 
                 onClick={handleSave}
-                className="bg-primary text-primary-foreground px-6 py-2 rounded-lg font-bold text-sm hover:opacity-90 transition-opacity flex items-center gap-2"
+                className="bg-primary text-primary-foreground px-6 py-2 rounded-lg font-bold text-sm hover:opacity-90 transition-opacity flex items-center gap-2 interactive-button"
               >
                 <Save size={16} /> Save Changes
               </button>
@@ -75,7 +75,7 @@ export default function ProfilePage() {
           ) : (
             <button 
               onClick={() => setIsEditing(true)}
-              className="bg-secondary px-6 py-2 rounded-lg font-bold text-sm hover:bg-border transition-colors"
+              className="bg-secondary px-6 py-2 rounded-lg font-bold text-sm hover:bg-border transition-colors interactive-button"
             >
               Edit Profile
             </button>
@@ -86,7 +86,7 @@ export default function ProfilePage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Left Column: Info & Achievements */}
         <div className="space-y-8">
-          <section className="bg-card border border-border p-8 rounded-3xl space-y-6">
+          <section className="bg-card border border-border p-8 rounded-3xl space-y-6 hover-lift">
             <h3 className="text-lg font-bold flex items-center gap-2"><User size={18} /> Academic Info</h3>
             <div className="space-y-4">
               <div className="flex justify-between items-center py-3 border-b border-border">
@@ -96,7 +96,7 @@ export default function ProfilePage() {
                     type="text" 
                     value={formData.branch}
                     onChange={(e) => setFormData(prev => ({ ...prev, branch: e.target.value }))}
-                    className="text-sm font-bold bg-secondary border-none rounded px-2 py-1 outline-none text-right"
+                    className="text-sm font-bold bg-secondary border-none rounded px-2 py-1 outline-none text-right interactive-input"
                   />
                 ) : (
                   <span className="text-sm font-bold">{formData.branch}</span>
@@ -109,7 +109,7 @@ export default function ProfilePage() {
                     type="text" 
                     value={formData.semester}
                     onChange={(e) => setFormData(prev => ({ ...prev, semester: e.target.value }))}
-                    className="text-sm font-bold bg-secondary border-none rounded px-2 py-1 outline-none text-right"
+                    className="text-sm font-bold bg-secondary border-none rounded px-2 py-1 outline-none text-right interactive-input"
                   />
                 ) : (
                   <span className="text-sm font-bold">{formData.semester}</span>
@@ -122,10 +122,10 @@ export default function ProfilePage() {
             </div>
           </section>
 
-          <section className="bg-card border border-border p-8 rounded-3xl space-y-6">
+          <section className="bg-card border border-border p-8 rounded-3xl space-y-6 hover-lift">
             <h3 className="text-lg font-bold flex items-center gap-2"><Award size={18} /> Achievements</h3>
             <div className="grid grid-cols-2 gap-4">
-              <div className="p-4 bg-secondary rounded-2xl text-center space-y-2">
+              <div className="p-4 bg-secondary rounded-2xl text-center space-y-2 hover-lift">
                 <div className="w-10 h-10 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center mx-auto">
                   <TrendingUp size={20} />
                 </div>
@@ -155,10 +155,10 @@ export default function ProfilePage() {
 
         {/* Right Column: Analytics */}
         <div className="lg:col-span-2 space-y-8">
-          <section className="bg-card border border-border p-8 rounded-3xl space-y-6">
+          <section className="bg-card border border-border p-8 rounded-3xl space-y-6 hover-lift">
             <div className="flex justify-between items-center">
               <h3 className="text-xl font-bold flex items-center gap-2"><TrendingUp size={20} /> Learning Analytics</h3>
-              <select className="bg-secondary border-none rounded-lg px-3 py-1 text-xs font-bold outline-none">
+              <select className="bg-secondary border-none rounded-lg px-3 py-1 text-xs font-bold outline-none interactive-input">
                 <option>Last 7 Days</option>
                 <option>Last 30 Days</option>
               </select>
@@ -199,7 +199,7 @@ export default function ProfilePage() {
             </div>
           </section>
 
-          <section className="bg-card border border-border p-8 rounded-3xl space-y-6">
+          <section className="bg-card border border-border p-8 rounded-3xl space-y-6 hover-lift">
             <h3 className="text-lg font-bold">Recent Activity</h3>
             <div className="space-y-4">
               {[
@@ -207,7 +207,7 @@ export default function ProfilePage() {
                 { action: 'Bookmarked TCP/IP Layers PYQ', time: '5 hours ago', icon: Bookmark },
                 { action: 'Uploaded OS Scheduling PPT', time: 'Yesterday', icon: Award },
               ].map((activity, i) => (
-                <div key={i} className="flex items-center gap-4 p-4 hover:bg-secondary/50 rounded-2xl transition-colors cursor-pointer">
+                <div key={i} className="flex items-center gap-4 p-4 hover:bg-secondary/50 rounded-2xl transition-colors cursor-pointer hover-lift">
                   <div className="w-10 h-10 bg-secondary rounded-xl flex items-center justify-center shrink-0">
                     <activity.icon size={18} />
                   </div>

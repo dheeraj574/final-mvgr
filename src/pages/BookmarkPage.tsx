@@ -34,7 +34,7 @@ export default function BookmarkPage() {
   }, []);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 page-shell">
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Bookmarks</h1>
@@ -42,18 +42,18 @@ export default function BookmarkPage() {
         </div>
       </div>
 
-      <div className="bg-card border border-border p-4 rounded-xl flex gap-4 items-center">
+      <div className="bg-card border border-border p-4 rounded-xl flex gap-4 items-center section-enter">
         <div className="flex-1 relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
           <input 
             type="text" 
             placeholder="Search bookmarks..." 
-            className="w-full bg-secondary border-none rounded-lg py-2 pl-9 pr-4 text-sm focus:ring-1 focus:ring-primary"
+            className="w-full bg-secondary border-none rounded-lg py-2 pl-9 pr-4 text-sm focus:ring-1 focus:ring-primary interactive-input"
           />
         </div>
 
         <select 
-          className="bg-secondary border-none rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"
+          className="bg-secondary border-none rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none interactive-input"
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
         >
@@ -61,7 +61,7 @@ export default function BookmarkPage() {
           {subjects.map(s => <option key={s} value={s}>{s}</option>)}
         </select>
 
-        <button className="p-2 hover:bg-secondary rounded-lg transition-colors text-muted-foreground">
+        <button className="p-2 hover:bg-secondary rounded-lg transition-colors text-muted-foreground interactive-button">
           <Filter size={18} />
         </button>
       </div>
@@ -69,9 +69,9 @@ export default function BookmarkPage() {
       {bookmarks.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {bookmarks.map((res, i) => (
-            <div key={i} className="relative group">
+            <div key={i} className="relative group section-enter">
               <ResourceCard resource={res} />
-              <button className="absolute top-4 right-4 p-2 bg-red-50 text-red-600 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-100">
+              <button className="absolute top-4 right-4 p-2 bg-red-50 text-red-600 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-100 interactive-button">
                 <Trash2 size={16} />
               </button>
             </div>

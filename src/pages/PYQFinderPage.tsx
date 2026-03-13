@@ -70,7 +70,7 @@ export default function PYQFinderPage() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 page-shell">
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">PYQ Finder</h1>
@@ -80,14 +80,14 @@ export default function PYQFinderPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Filters Sidebar */}
-        <div className="bg-card border border-border p-6 rounded-2xl space-y-6 h-fit sticky top-24">
+        <div className="bg-card border border-border p-6 rounded-2xl space-y-6 h-fit sticky top-24 hover-lift">
           <h3 className="font-bold flex items-center gap-2"><Filter size={18} /> Filters</h3>
           
           <div className="space-y-4">
             <div className="space-y-2">
               <label className="text-xs font-bold uppercase text-muted-foreground">Subject</label>
               <select 
-                className="w-full bg-secondary border-none rounded-lg p-2 text-sm focus:ring-1 focus:ring-primary outline-none"
+                className="w-full bg-secondary border-none rounded-lg p-2 text-sm focus:ring-1 focus:ring-primary outline-none interactive-input"
                 value={selectedSubject}
                 onChange={(e) => setSelectedSubject(e.target.value)}
               >
@@ -99,7 +99,7 @@ export default function PYQFinderPage() {
             <div className="space-y-2">
               <label className="text-xs font-bold uppercase text-muted-foreground">Year</label>
               <select 
-                className="w-full bg-secondary border-none rounded-lg p-2 text-sm focus:ring-1 focus:ring-primary outline-none"
+                className="w-full bg-secondary border-none rounded-lg p-2 text-sm focus:ring-1 focus:ring-primary outline-none interactive-input"
                 value={selectedYear}
                 onChange={(e) => setSelectedYear(e.target.value)}
               >
@@ -117,7 +117,7 @@ export default function PYQFinderPage() {
           <button 
             onClick={handleApplyFilters}
             disabled={isLoading}
-            className="w-full bg-primary text-primary-foreground py-2 rounded-lg font-bold text-sm hover:opacity-90 transition-opacity disabled:opacity-50"
+            className="w-full bg-primary text-primary-foreground py-2 rounded-lg font-bold text-sm hover:opacity-90 transition-opacity disabled:opacity-50 interactive-button"
           >
             {isLoading ? 'Loading...' : 'Apply Filters'}
           </button>
@@ -126,7 +126,7 @@ export default function PYQFinderPage() {
         {/* Results Content */}
         <div className="lg:col-span-3 space-y-8">
           {/* Trend Graph */}
-          <section className="bg-card border border-border p-6 rounded-2xl space-y-4">
+          <section className="bg-card border border-border p-6 rounded-2xl space-y-4 hover-lift">
             <h3 className="font-bold flex items-center gap-2"><TrendingUp size={18} /> Topic Frequency Trend</h3>
             <div className="h-48 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -150,7 +150,7 @@ export default function PYQFinderPage() {
           {/* PYQ Cards */}
           <div className="grid grid-cols-1 gap-4">
             {pyqs.map((pyq, i) => (
-              <div key={i} className="bg-card border border-border p-6 rounded-2xl hover:border-primary/30 transition-all group">
+              <div key={i} className="bg-card border border-border p-6 rounded-2xl hover:border-primary/30 transition-all group hover-lift-strong">
                 <div className="flex justify-between items-start mb-4">
                   <div className="flex gap-2">
                     <span className="text-[10px] font-bold uppercase tracking-widest bg-secondary px-2 py-1 rounded">{pyq.year}</span>

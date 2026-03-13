@@ -15,7 +15,7 @@ export default function Navbar({ onMenuClick }: NavbarProps) {
       <div className="flex items-center gap-4 flex-1 max-w-xl">
         <button 
           onClick={onMenuClick}
-          className="lg:hidden p-2 hover:bg-secondary rounded-md text-muted-foreground"
+          className="lg:hidden p-2 hover:bg-secondary rounded-md text-muted-foreground interactive-button"
         >
           <Menu size={20} />
         </button>
@@ -24,7 +24,7 @@ export default function Navbar({ onMenuClick }: NavbarProps) {
           <input
             type="text"
             placeholder="Search for subjects, topics, or AI insights..."
-            className="w-full bg-secondary border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary transition-all"
+            className="w-full bg-secondary border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary transition-all interactive-input"
           />
         </div>
       </div>
@@ -32,12 +32,12 @@ export default function Navbar({ onMenuClick }: NavbarProps) {
       <div className="flex items-center gap-2 md:gap-4">
         <button
           onClick={toggleTheme}
-          className="p-2 rounded-full hover:bg-secondary transition-colors text-muted-foreground hover:text-primary"
+          className="p-2 rounded-full hover:bg-secondary transition-colors text-muted-foreground hover:text-primary interactive-button"
         >
           {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
         </button>
         
-        <button className="p-2 rounded-full hover:bg-secondary transition-colors text-muted-foreground hover:text-primary relative">
+        <button className="p-2 rounded-full hover:bg-secondary transition-colors text-muted-foreground hover:text-primary relative interactive-button">
           <Bell size={20} />
           <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-card"></span>
         </button>

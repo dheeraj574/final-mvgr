@@ -47,7 +47,7 @@ export default function AISummarizerPage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8">
+    <div className="max-w-4xl mx-auto space-y-8 page-shell">
       <div className="space-y-2">
         <h1 className="text-3xl font-bold tracking-tight">AI Summarizer</h1>
         <p className="text-muted-foreground">
@@ -57,7 +57,7 @@ export default function AISummarizerPage() {
 
       <div className="grid grid-cols-1 gap-6">
         {/* Input Section */}
-        <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
+        <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4 hover-lift">
           <div className="flex items-center justify-between gap-2 text-primary font-semibold">
             <div className="flex items-center gap-2">
               <FileText size={20} />
@@ -65,7 +65,7 @@ export default function AISummarizerPage() {
             </div>
             <button 
               onClick={() => fileInputRef.current?.click()}
-              className="text-xs flex items-center gap-1.5 px-3 py-1.5 bg-secondary hover:bg-border rounded-lg transition-colors"
+              className="text-xs flex items-center gap-1.5 px-3 py-1.5 bg-secondary hover:bg-border rounded-lg transition-colors interactive-button"
             >
               <Upload size={14} />
               Upload Document
@@ -79,7 +79,7 @@ export default function AISummarizerPage() {
             />
           </div>
           <textarea
-            className="w-full h-64 p-4 rounded-lg bg-background border border-border focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all resize-none"
+            className="w-full h-64 p-4 rounded-lg bg-background border border-border focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all resize-none interactive-input"
             placeholder="Paste your text here (e.g., lecture notes, textbook chapters, research paper abstracts)..."
             value={content}
             onChange={(e) => setContent(e.target.value)}
@@ -87,7 +87,7 @@ export default function AISummarizerPage() {
           <div className="flex justify-between items-center">
             <button
               onClick={reset}
-              className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-2"
+              className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 interactive-button"
             >
               <RotateCcw size={16} />
               Clear
@@ -95,7 +95,7 @@ export default function AISummarizerPage() {
             <button
               onClick={handleSummarize}
               disabled={isLoading || !content.trim()}
-              className="px-6 py-2 bg-primary text-primary-foreground rounded-lg font-medium hover:opacity-90 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              className="px-6 py-2 bg-primary text-primary-foreground rounded-lg font-medium hover:opacity-90 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 interactive-button"
             >
               {isLoading ? (
                 <div className="w-5 h-5 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full animate-spin" />
@@ -137,15 +137,15 @@ export default function AISummarizerPage() {
       {/* Features Grid */}
       {!summary && !isLoading && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-8">
-          <div className="p-4 rounded-xl border border-border bg-card/50">
+          <div className="p-4 rounded-xl border border-border bg-card/50 hover-lift">
             <h3 className="font-semibold mb-1">Concise Points</h3>
             <p className="text-xs text-muted-foreground">Get key takeaways in bullet points for quick revision.</p>
           </div>
-          <div className="p-4 rounded-xl border border-border bg-card/50">
+          <div className="p-4 rounded-xl border border-border bg-card/50 hover-lift">
             <h3 className="font-semibold mb-1">Time Saving</h3>
             <p className="text-xs text-muted-foreground">Reduce hours of reading into minutes of focused study.</p>
           </div>
-          <div className="p-4 rounded-xl border border-border bg-card/50">
+          <div className="p-4 rounded-xl border border-border bg-card/50 hover-lift">
             <h3 className="font-semibold mb-1">Smart Extraction</h3>
             <p className="text-xs text-muted-foreground">AI identifies the most important academic concepts automatically.</p>
           </div>

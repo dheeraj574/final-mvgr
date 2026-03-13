@@ -13,7 +13,7 @@ export default function SubjectCard({ name, resourceCount, difficulty, progress,
   return (
     <div 
       onClick={onClick}
-      className="bg-card border border-border p-6 rounded-2xl hover:border-primary/30 transition-all cursor-pointer group"
+      className="bg-card border border-border p-6 rounded-2xl hover:border-primary/30 transition-all cursor-pointer group hover-lift-strong"
     >
       <div className="flex justify-between items-start mb-6">
         <div className="w-12 h-12 bg-secondary rounded-xl flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition-colors">

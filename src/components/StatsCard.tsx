@@ -11,7 +11,7 @@ interface StatsCardProps {
 
 export default function StatsCard({ label, value, icon: Icon, trend, color }: StatsCardProps) {
   return (
-    <div className="bg-card border border-border p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+    <div className="bg-card border border-border p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow hover-lift-strong">
       <div className="flex justify-between items-start mb-4">
         <div className={cn("p-2 rounded-lg", color || "bg-secondary")}>
           <Icon size={20} className="text-primary" />

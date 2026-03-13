@@ -5,6 +5,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import Sidebar from './components/Sidebar';
 import Navbar from './components/Navbar';
 import AIChatbot from './components/AIChatbot';
+import SecurityLayer from './components/SecurityLayer';
 
 // Pages
 import LoginPage from './pages/LoginPage';
@@ -29,7 +30,8 @@ function AppContent() {
   }
 
   return (
-    <div className="flex min-h-screen bg-background text-foreground">
+    <div className="secure-app flex min-h-screen bg-background text-foreground">
+      <SecurityLayer />
       <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
       <div className="flex-1 flex flex-col min-w-0">
         <Navbar onMenuClick={() => setIsSidebarOpen(true)} />

@@ -59,7 +59,7 @@ export default function UploadResourcePage() {
 
   if (isSuccess) {
     return (
-      <div className="max-w-2xl mx-auto h-[70vh] flex flex-col items-center justify-center text-center space-y-6">
+      <div className="max-w-2xl mx-auto h-[70vh] flex flex-col items-center justify-center text-center space-y-6 page-shell">
         <div className="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center shadow-lg">
           <CheckCircle2 size={40} />
         </div>
@@ -78,7 +78,7 @@ export default function UploadResourcePage() {
         </div>
         <button 
           onClick={() => { setIsSuccess(false); setFile(null); }}
-          className="bg-primary text-primary-foreground px-8 py-3 rounded-xl font-bold hover:opacity-90 transition-opacity"
+          className="bg-primary text-primary-foreground px-8 py-3 rounded-xl font-bold hover:opacity-90 transition-opacity interactive-button"
         >
           Upload Another
         </button>
@@ -87,7 +87,7 @@ export default function UploadResourcePage() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8">
+    <div className="max-w-4xl mx-auto space-y-8 page-shell">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Upload Resource</h1>
         <p className="text-muted-foreground">Contribute to the academic community. AI will help tag and summarize your content.</p>
@@ -101,7 +101,7 @@ export default function UploadResourcePage() {
               required
               type="text" 
               placeholder="e.g. Unit 3 DBMS Normalization Notes" 
-              className="w-full bg-card border border-border rounded-xl py-3 px-4 focus:ring-1 focus:ring-primary outline-none"
+              className="w-full bg-card border border-border rounded-xl py-3 px-4 focus:ring-1 focus:ring-primary outline-none interactive-input"
               value={formData.title}
               onChange={e => setFormData(prev => ({ ...prev, title: e.target.value }))}
             />
@@ -112,7 +112,7 @@ export default function UploadResourcePage() {
               <label className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Subject</label>
               <select 
                 required
-                className="w-full bg-card border border-border rounded-xl py-3 px-4 focus:ring-1 focus:ring-primary outline-none"
+                className="w-full bg-card border border-border rounded-xl py-3 px-4 focus:ring-1 focus:ring-primary outline-none interactive-input"
                 value={formData.subject}
                 onChange={e => setFormData(prev => ({ ...prev, subject: e.target.value }))}
               >
@@ -123,7 +123,7 @@ export default function UploadResourcePage() {
             <div className="space-y-2">
               <label className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Type</label>
               <select 
-                className="w-full bg-card border border-border rounded-xl py-3 px-4 focus:ring-1 focus:ring-primary outline-none"
+                className="w-full bg-card border border-border rounded-xl py-3 px-4 focus:ring-1 focus:ring-primary outline-none interactive-input"
                 value={formData.type}
                 onChange={e => setFormData(prev => ({ ...prev, type: e.target.value }))}
               >
@@ -141,7 +141,7 @@ export default function UploadResourcePage() {
               required
               type="text" 
               placeholder="e.g. Normalization, SQL, Indexing" 
-              className="w-full bg-card border border-border rounded-xl py-3 px-4 focus:ring-1 focus:ring-primary outline-none"
+              className="w-full bg-card border border-border rounded-xl py-3 px-4 focus:ring-1 focus:ring-primary outline-none interactive-input"
               value={formData.topic}
               onChange={e => setFormData(prev => ({ ...prev, topic: e.target.value }))}
             />
@@ -152,7 +152,7 @@ export default function UploadResourcePage() {
             <textarea 
               rows={4}
               placeholder="Briefly describe what this resource covers..." 
-              className="w-full bg-card border border-border rounded-xl py-3 px-4 focus:ring-1 focus:ring-primary outline-none resize-none"
+              className="w-full bg-card border border-border rounded-xl py-3 px-4 focus:ring-1 focus:ring-primary outline-none resize-none interactive-input"
               value={formData.description}
               onChange={e => setFormData(prev => ({ ...prev, description: e.target.value }))}
             />
@@ -161,7 +161,7 @@ export default function UploadResourcePage() {
           <button 
             disabled={isProcessing}
             type="submit" 
-            className="w-full bg-primary text-primary-foreground py-4 rounded-xl font-bold text-lg hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
+            className="w-full bg-primary text-primary-foreground py-4 rounded-xl font-bold text-lg hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2 interactive-button"
           >
             {isProcessing ? (
               <>
@@ -178,7 +178,7 @@ export default function UploadResourcePage() {
 
         <div className="space-y-8">
           <div 
-            className={`border-2 border-dashed rounded-[32px] p-12 flex flex-col items-center justify-center text-center space-y-4 transition-all ${
+            className={`border-2 border-dashed rounded-[32px] p-12 flex flex-col items-center justify-center text-center space-y-4 transition-all hover-lift ${
               file ? "border-primary bg-primary/5" : "border-border hover:border-primary/30"
             }`}
           >
@@ -195,7 +195,7 @@ export default function UploadResourcePage() {
               <div className="space-y-2">
                 <p className="font-bold text-lg">Drag & drop your file here</p>
                 <p className="text-sm text-muted-foreground">Support for PDF, PPTX, DOCX (Max 20MB)</p>
-                <label className="inline-block bg-secondary px-6 py-2 rounded-lg font-bold text-sm cursor-pointer hover:bg-border transition-colors mt-4">
+                <label className="inline-block bg-secondary px-6 py-2 rounded-lg font-bold text-sm cursor-pointer hover:bg-border transition-colors mt-4 interactive-button">
                   Browse Files
                   <input type="file" className="hidden" onChange={e => setFile(e.target.files?.[0] || null)} />
                 </label>
@@ -203,7 +203,7 @@ export default function UploadResourcePage() {
             )}
           </div>
 
-          <div className="bg-secondary/50 p-8 rounded-3xl space-y-6">
+          <div className="bg-secondary/50 p-8 rounded-3xl space-y-6 hover-lift">
             <h3 className="font-bold flex items-center gap-2"><Sparkles size={18} className="text-primary" /> AI Features Enabled</h3>
             <div className="space-y-4">
               <div className="flex gap-4">
@@ -223,7 +223,7 @@ export default function UploadResourcePage() {
             </div>
           </div>
 
-          <div className="flex gap-4 p-4 bg-blue-50 border border-blue-100 rounded-2xl">
+          <div className="flex gap-4 p-4 bg-blue-50 border border-blue-100 rounded-2xl hover-lift">
             <Info className="text-blue-600 shrink-0" size={20} />
             <p className="text-xs text-blue-800 leading-relaxed">By uploading, you agree to our academic integrity guidelines. Resources are ranked based on a community Trust Score.</p>
           </div>

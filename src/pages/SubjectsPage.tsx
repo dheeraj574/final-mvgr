@@ -48,10 +48,10 @@ export default function SubjectsPage() {
 
   if (selectedSubject) {
     return (
-      <div className="space-y-8">
+      <div className="space-y-8 page-shell">
         <button 
           onClick={() => setSelectedSubject(null)}
-          className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors font-medium"
+          className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors font-medium interactive-button"
         >
           <ChevronLeft size={20} /> Back to Subjects
         </button>
@@ -64,13 +64,13 @@ export default function SubjectsPage() {
           <div className="flex gap-2">
              <button 
                onClick={() => navigate('/upload', { state: { subject: selectedSubject } })}
-               className="bg-secondary text-secondary-foreground px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-border transition-colors"
+               className="bg-secondary text-secondary-foreground px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-border transition-colors interactive-button"
              >
                <Upload size={16} /> Upload Resource
              </button>
              <button 
                onClick={() => navigate('/exam-mode')}
-               className="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2"
+               className="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 interactive-button"
              >
                <Zap size={16} /> Exam Mode
              </button>
@@ -99,7 +99,7 @@ export default function SubjectsPage() {
           {activeTab === 'Units' ? (
             // Unit cards
             Array.from(new Set(resources.map(r => r.unit))).map((unit, i) => (
-              <div key={i} className="bg-card border border-border p-6 rounded-2xl hover:border-primary/30 transition-all group">
+              <div key={i} className="bg-card border border-border p-6 rounded-2xl hover:border-primary/30 transition-all group hover-lift-strong">
                 <div className="flex justify-between items-start mb-4">
                   <div className="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center">
                     <BookOpen size={20} />
@@ -137,7 +137,7 @@ export default function SubjectsPage() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 page-shell">
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Subjects</h1>
@@ -149,10 +149,10 @@ export default function SubjectsPage() {
             <input 
               type="text" 
               placeholder="Filter subjects..." 
-              className="bg-card border border-border rounded-lg py-2 pl-9 pr-4 text-sm focus:ring-1 focus:ring-primary"
+              className="bg-card border border-border rounded-lg py-2 pl-9 pr-4 text-sm focus:ring-1 focus:ring-primary interactive-input"
             />
           </div>
-          <button className="p-2 border border-border rounded-lg hover:bg-secondary transition-colors">
+          <button className="p-2 border border-border rounded-lg hover:bg-secondary transition-colors interactive-button">
             <Filter size={18} />
           </button>
         </div>

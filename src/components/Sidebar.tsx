@@ -68,7 +68,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
           </Link>
           <button 
             onClick={onClose}
-            className="lg:hidden p-2 hover:bg-secondary rounded-md text-muted-foreground"
+            className="lg:hidden p-2 hover:bg-secondary rounded-md text-muted-foreground interactive-button"
           >
             <X size={20} />
           </button>
@@ -81,7 +81,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
               to={item.path}
               onClick={() => onClose()}
               className={cn(
-                "flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors",
+                "flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors hover-lift",
                 location.pathname === item.path
                   ? "bg-secondary text-primary"
                   : "text-muted-foreground hover:bg-secondary hover:text-primary"
@@ -96,7 +96,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         <div className="p-4 border-t border-border">
           <button
             onClick={logout}
-            className="flex items-center gap-3 px-3 py-2 w-full rounded-md text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-primary transition-colors"
+            className="flex items-center gap-3 px-3 py-2 w-full rounded-md text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-primary transition-colors interactive-button"
           >
             <LogOut size={18} />
             Logout

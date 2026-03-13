@@ -72,7 +72,7 @@ export default function ExamModePage() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 page-shell">
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
@@ -82,7 +82,7 @@ export default function ExamModePage() {
         </div>
         
         <select 
-          className="bg-card border border-border rounded-lg px-4 py-2 text-sm font-bold focus:ring-1 focus:ring-primary outline-none"
+          className="bg-card border border-border rounded-lg px-4 py-2 text-sm font-bold focus:ring-1 focus:ring-primary outline-none interactive-input"
           value={selectedSubject}
           onChange={(e) => handleSubjectSelect(e.target.value)}
         >
@@ -92,7 +92,7 @@ export default function ExamModePage() {
       </div>
 
       {!selectedSubject ? (
-        <div className="h-[60vh] flex flex-col items-center justify-center text-center space-y-4 bg-secondary/20 rounded-3xl border-2 border-dashed border-border">
+        <div className="h-[60vh] flex flex-col items-center justify-center text-center space-y-4 bg-secondary/20 rounded-3xl border-2 border-dashed border-border hover-lift">
           <div className="w-16 h-16 bg-card rounded-2xl flex items-center justify-center shadow-sm">
             <Zap size={32} className="text-muted-foreground" />
           </div>
@@ -105,14 +105,14 @@ export default function ExamModePage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Important Topics */}
           <div className="lg:col-span-2 space-y-6">
-            <section className="bg-card border border-border rounded-2xl overflow-hidden">
+            <section className="bg-card border border-border rounded-2xl overflow-hidden hover-lift">
                <div className="p-6 border-b border-border bg-secondary/50 flex justify-between items-center">
                  <h3 className="font-bold flex items-center gap-2"><ShieldCheck size={18} className="text-primary" /> High Weightage Topics</h3>
                  <span className="text-[10px] font-bold uppercase tracking-widest text-primary">Top 20% Priority</span>
                </div>
                <div className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
                  {resources.slice(0, 10).map((res, i) => (
-                   <div key={i} className="p-4 bg-secondary/30 rounded-xl border border-transparent hover:border-primary/20 transition-all group cursor-pointer">
+                   <div key={i} className="p-4 bg-secondary/30 rounded-xl border border-transparent hover:border-primary/20 transition-all group cursor-pointer hover-lift">
                      <div className="flex justify-between items-start mb-2">
                        <h4 className="font-bold group-hover:text-primary transition-colors">{res.topic}</h4>
                        <span className="text-[10px] font-bold uppercase text-red-600">95% Freq</span>
@@ -123,13 +123,13 @@ export default function ExamModePage() {
                </div>
             </section>
 
-            <section className="bg-card border border-border rounded-2xl overflow-hidden">
+            <section className="bg-card border border-border rounded-2xl overflow-hidden hover-lift">
                <div className="p-6 border-b border-border bg-secondary/50">
                  <h3 className="font-bold flex items-center gap-2"><FileText size={18} className="text-primary" /> Quick Revision Resources</h3>
                </div>
                <div className="divide-y divide-border">
                  {resources.filter(r => r.resource_type === 'Notes' || r.resource_type === 'PPT').slice(0, 5).map((res, i) => (
-                   <div key={i} className="p-4 flex justify-between items-center hover:bg-secondary/30 transition-colors group cursor-pointer">
+                   <div key={i} className="p-4 flex justify-between items-center hover:bg-secondary/30 transition-colors group cursor-pointer hover-lift">
                      <div className="flex items-center gap-4">
                        <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center">
                          <FileText size={18} />
@@ -140,8 +140,8 @@ export default function ExamModePage() {
                        </div>
                      </div>
                      <div className="flex gap-2">
-                       <button className="p-2 hover:bg-primary hover:text-primary-foreground rounded-lg transition-all"><Download size={16} /></button>
-                       <button className="p-2 hover:bg-primary hover:text-primary-foreground rounded-lg transition-all"><ChevronRight size={16} /></button>
+                       <button className="p-2 hover:bg-primary hover:text-primary-foreground rounded-lg transition-all interactive-button"><Download size={16} /></button>
+                       <button className="p-2 hover:bg-primary hover:text-primary-foreground rounded-lg transition-all interactive-button"><ChevronRight size={16} /></button>
                      </div>
                    </div>
                  ))}
@@ -151,7 +151,7 @@ export default function ExamModePage() {
 
           {/* AI Insights Sidebar */}
           <div className="space-y-6">
-            <div className="bg-primary text-primary-foreground p-8 rounded-3xl space-y-6 shadow-2xl relative overflow-hidden">
+            <div className="bg-primary text-primary-foreground p-8 rounded-3xl space-y-6 shadow-2xl relative overflow-hidden hover-lift-strong">
               <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 blur-[40px] -mr-16 -mt-16" />
               <h3 className="text-xl font-bold flex items-center gap-2 relative z-10">
                 <Brain size={20} /> Important Questions
@@ -172,14 +172,14 @@ export default function ExamModePage() {
               </div>
             </div>
 
-            <div className="bg-card border border-border p-8 rounded-3xl space-y-6">
+            <div className="bg-card border border-border p-8 rounded-3xl space-y-6 hover-lift">
               <h3 className="text-lg font-bold flex items-center gap-2">
                 <Clock size={18} className="text-primary" /> Quick Actions
               </h3>
               <div className="grid grid-cols-2 gap-3">
                 <button 
                   onClick={() => navigate('/resources')}
-                  className="p-4 bg-secondary rounded-xl flex flex-col items-center gap-2 hover:bg-primary hover:text-primary-foreground transition-all group"
+                  className="p-4 bg-secondary rounded-xl flex flex-col items-center gap-2 hover:bg-primary hover:text-primary-foreground transition-all group hover-lift interactive-button"
                 >
                   <Download size={20} />
                   <span className="text-[10px] font-bold uppercase">All Notes</span>
@@ -208,7 +208,7 @@ export default function ExamModePage() {
               </div>
             </div>
 
-            <div className="p-6 bg-orange-50 border border-orange-100 rounded-2xl flex gap-4">
+            <div className="p-6 bg-orange-50 border border-orange-100 rounded-2xl flex gap-4 hover-lift">
               <AlertCircle className="text-orange-600 shrink-0" />
               <div className="space-y-1">
                 <h4 className="text-sm font-bold text-orange-900">Exam Tip</h4>

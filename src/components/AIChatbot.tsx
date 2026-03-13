@@ -51,7 +51,7 @@ export default function AIChatbot() {
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="bg-card border border-border shadow-2xl rounded-2xl w-80 sm:w-96 h-[500px] flex flex-col mb-4 overflow-hidden"
+            className="bg-card border border-border shadow-2xl rounded-2xl w-80 sm:w-96 h-[500px] flex flex-col mb-4 overflow-hidden section-enter"
           >
             <div className="p-4 border-b border-border bg-primary text-primary-foreground flex justify-between items-center">
               <div className="flex items-center gap-2">
@@ -59,7 +59,7 @@ export default function AIChatbot() {
                 <span className="font-bold">Pikachu AI Assistant</span>
               </div>
               <div className="flex items-center gap-2">
-                <button onClick={() => setIsOpen(false)} className="hover:bg-white/10 p-1 rounded transition-colors">
+                <button onClick={() => setIsOpen(false)} className="hover:bg-white/10 p-1 rounded transition-colors interactive-button">
                   <X size={18} />
                 </button>
               </div>
@@ -96,11 +96,11 @@ export default function AIChatbot() {
                   onChange={(e) => setInput(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && handleSend()}
                   placeholder="Ask a doubt..."
-                  className="flex-1 bg-secondary border-none rounded-full px-4 py-2 text-sm focus:ring-1 focus:ring-primary"
+                  className="flex-1 bg-secondary border-none rounded-full px-4 py-2 text-sm focus:ring-1 focus:ring-primary interactive-input"
                 />
                 <button 
                   onClick={handleSend}
-                  className="bg-primary text-primary-foreground p-2 rounded-full hover:opacity-90 transition-opacity"
+                  className="bg-primary text-primary-foreground p-2 rounded-full hover:opacity-90 transition-opacity interactive-button"
                 >
                   <Send size={18} />
                 </button>
@@ -112,7 +112,7 @@ export default function AIChatbot() {
 
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-14 h-14 bg-primary text-primary-foreground rounded-full shadow-xl flex items-center justify-center hover:scale-110 transition-transform"
+        className="w-14 h-14 bg-primary text-primary-foreground rounded-full shadow-xl flex items-center justify-center hover:scale-110 transition-transform float-gentle"
       >
         {isOpen ? <Minimize2 size={24} /> : <MessageSquare size={24} />}
       </button>

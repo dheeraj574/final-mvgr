@@ -66,7 +66,7 @@ export default function ResourceLibraryPage() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 page-shell">
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Resource Library</h1>
@@ -75,17 +75,17 @@ export default function ResourceLibraryPage() {
         <div className="flex gap-2">
           <button 
             onClick={() => navigate('/upload')}
-            className="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 hover:opacity-90 transition-opacity"
+            className="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 hover:opacity-90 transition-opacity interactive-button"
           >
             <Upload size={18} /> Upload
           </button>
-          <button className="p-2 border border-border rounded-lg bg-card"><Grid size={18} /></button>
-          <button className="p-2 border border-border rounded-lg"><List size={18} /></button>
+          <button className="p-2 border border-border rounded-lg bg-card interactive-button"><Grid size={18} /></button>
+          <button className="p-2 border border-border rounded-lg interactive-button"><List size={18} /></button>
         </div>
       </div>
 
       {/* Filters Bar */}
-      <div className="bg-card border border-border p-4 rounded-xl flex flex-wrap gap-4 items-center">
+      <div className="bg-card border border-border p-4 rounded-xl flex flex-wrap gap-4 items-center section-enter">
         <div className="flex-1 min-w-[200px] relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
           <input 
@@ -93,12 +93,12 @@ export default function ResourceLibraryPage() {
             placeholder="Search resources..." 
             value={filters.search}
             onChange={(e) => setFilters(prev => ({ ...prev, search: e.target.value }))}
-            className="w-full bg-secondary border-none rounded-lg py-2 pl-9 pr-4 text-sm focus:ring-1 focus:ring-primary"
+            className="w-full bg-secondary border-none rounded-lg py-2 pl-9 pr-4 text-sm focus:ring-1 focus:ring-primary interactive-input"
           />
         </div>
 
         <select 
-          className="bg-secondary border-none rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"
+          className="bg-secondary border-none rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none interactive-input"
           value={filters.subject}
           onChange={(e) => setFilters(prev => ({ ...prev, subject: e.target.value }))}
         >
@@ -107,7 +107,7 @@ export default function ResourceLibraryPage() {
         </select>
 
         <select 
-          className="bg-secondary border-none rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"
+          className="bg-secondary border-none rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none interactive-input"
           value={filters.type}
           onChange={(e) => setFilters(prev => ({ ...prev, type: e.target.value }))}
         >
@@ -119,14 +119,14 @@ export default function ResourceLibraryPage() {
           <option value="PYQ">PYQ</option>
         </select>
 
-        <select className="bg-secondary border-none rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none">
+        <select className="bg-secondary border-none rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none interactive-input">
           <option value="">Difficulty</option>
           <option value="Easy">Easy</option>
           <option value="Medium">Medium</option>
           <option value="Hard">Hard</option>
         </select>
 
-        <button className="p-2 hover:bg-secondary rounded-lg transition-colors text-muted-foreground">
+        <button className="p-2 hover:bg-secondary rounded-lg transition-colors text-muted-foreground interactive-button">
           <Filter size={18} />
         </button>
       </div>

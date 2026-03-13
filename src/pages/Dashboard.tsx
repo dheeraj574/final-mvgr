@@ -56,7 +56,7 @@ export default function Dashboard() {
   }, []);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 page-shell">
       <div className="flex justify-between items-end">
         <div className="flex items-center gap-4">
           <div className="">
@@ -99,7 +99,7 @@ export default function Dashboard() {
                 <div 
                   key={sub} 
                   onClick={() => navigate(`/resources?subject=${sub}`)}
-                  className="bg-card border border-border p-5 rounded-xl flex justify-between items-center group cursor-pointer hover:border-primary/30 transition-all"
+                  className="bg-card border border-border p-5 rounded-xl flex justify-between items-center group cursor-pointer hover:border-primary/30 transition-all hover-lift-strong"
                 >
                   <div>
                     <h4 className="font-bold">{sub}</h4>
@@ -119,7 +119,7 @@ export default function Dashboard() {
               <h2 className="text-xl font-bold flex items-center gap-2">
                 <Star size={20} className="text-yellow-500" /> AI Recommendations
               </h2>
-              <button className="text-sm font-bold text-primary hover:underline">View all</button>
+              <button className="text-sm font-bold text-primary hover:underline interactive-button">View all</button>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {recentResources.map((res, i) => (
@@ -132,7 +132,7 @@ export default function Dashboard() {
         {/* Sidebar Content */}
         <div className="space-y-8">
           {/* Important Topics Today */}
-          <section className="bg-primary text-primary-foreground p-6 rounded-2xl space-y-6 shadow-xl relative overflow-hidden">
+          <section className="bg-primary text-primary-foreground p-6 rounded-2xl space-y-6 shadow-xl relative overflow-hidden hover-lift-strong">
             <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 blur-[40px] -mr-16 -mt-16" />
             <h2 className="text-xl font-bold flex items-center gap-2 relative z-10">
               <TrendingUp size={20} /> Important Topics Today
@@ -143,7 +143,7 @@ export default function Dashboard() {
                 { topic: 'TCP/IP Model Layers', weight: 'Critical' },
                 { topic: 'B-Trees Indexing', weight: 'Medium' },
               ].map((item, i) => (
-                <div key={i} className="flex justify-between items-center p-3 bg-white/10 rounded-lg hover:bg-white/20 transition-colors cursor-pointer">
+                <div key={i} className="flex justify-between items-center p-3 bg-white/10 rounded-lg hover:bg-white/20 transition-colors cursor-pointer hover-lift">
                   <span className="text-sm font-medium">{item.topic}</span>
                   <span className="text-[10px] font-bold uppercase bg-white/20 px-2 py-0.5 rounded">{item.weight}</span>
                 </div>
@@ -151,14 +151,14 @@ export default function Dashboard() {
             </div>
             <button 
               onClick={() => navigate('/exam-mode')}
-              className="w-full bg-white text-primary py-2 rounded-lg font-bold text-sm hover:bg-opacity-90 transition-opacity relative z-10"
+              className="w-full bg-white text-primary py-2 rounded-lg font-bold text-sm hover:bg-opacity-90 transition-opacity relative z-10 interactive-button"
             >
               Enter Exam Mode
             </button>
           </section>
 
           {/* Activity Tracking */}
-          <section className="bg-card border border-border p-6 rounded-2xl space-y-4">
+          <section className="bg-card border border-border p-6 rounded-2xl space-y-4 hover-lift">
             <h2 className="text-lg font-bold">Activity Tracking</h2>
             <div className="space-y-4">
               {[
